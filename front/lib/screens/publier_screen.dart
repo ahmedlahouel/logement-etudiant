@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 class PublierScreen extends StatefulWidget {
@@ -13,14 +13,30 @@ class _PublierScreenState extends State<PublierScreen> {
   final _titreCtrl = TextEditingController();
   final _prixCtrl = TextEditingController();
   final _contactCtrl = TextEditingController();
+  final _dateCtrl = TextEditingController();
 
   AutovalidateMode _mode = AutovalidateMode.disabled;
+  static const _types = ['chambre', 'studio', 'colocation'];
+  static const _quartiers = [
+    'Zarzouna',
+    'Bizerte Centre',
+    'Corniche',
+    'Remel',
+    'Menzel Abderrahmen',
+    'Hammam Jebli',
+  ];
+
+  String? _type;
+  String? _quartier;
+  DateTime? _date;
+  bool _meuble = false;
 
   @override
   void dispose() {
     _titreCtrl.dispose();
     _prixCtrl.dispose();
     _contactCtrl.dispose();
+    _dateCtrl.dispose();
     super.dispose();
   }
 
@@ -53,6 +69,24 @@ class _PublierScreenState extends State<PublierScreen> {
       return '8 chiffres attendus';
     }
     return null;
+  }
+
+  Future<void> _choisirDate() async {
+    final aujourdhui = DateTime.now();
+    final choix = await showDatePicker(
+      context: context,
+      initialDate: _date ?? aujourdhui,
+      firstDate: aujourdhui,
+      lastDate: DateTime(aujourdhui.year + 2),
+    );
+    if (!mounted || choix == null) return;
+
+    setState(() {
+      _date = choix;
+      final jour = choix.day.toString().padLeft(2, '0');
+      final mois = choix.month.toString().padLeft(2, '0');
+      _dateCtrl.text = '$jour/$mois/${choix.year}';
+    });
   }
 
   void _valider() {
@@ -114,7 +148,53 @@ class _PublierScreenState extends State<PublierScreen> {
                 ],
                 validator: _validerContact,
               ),
-              // 4b : type, quartier, date, meublé viendront ici
+              const SizedBox(height: 16),
+              DropdownButtonFormField<String>(
+                initialValue: _type,
+                decoration: const InputDecoration(
+                  labelText: 'Type',
+                  prefixIcon: Icon(Icons.home_outlined),
+                  border: OutlineInputBorder(),
+                ),
+                items: _types
+                    .map((t) => DropdownMenuItem(value: t, child: Text(t)))
+                    .toList(),
+                onChanged: (v) => setState(() => _type = v),
+                validator: (v) => v == null ? 'Choisissez un type' : null,
+              ),
+              const SizedBox(height: 16),
+              DropdownButtonFormField<String>(
+                initialValue: _quartier,
+                decoration: const InputDecoration(
+                  labelText: 'Quartier',
+                  prefixIcon: Icon(Icons.location_on_outlined),
+                  border: OutlineInputBorder(),
+                ),
+                items: _quartiers
+                    .map((q) => DropdownMenuItem(value: q, child: Text(q)))
+                    .toList(),
+                onChanged: (v) => setState(() => _quartier = v),
+                validator: (v) => v == null ? 'Choisissez un quartier' : null,
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: _dateCtrl,
+                readOnly: true,
+                onTap: _choisirDate,
+                decoration: const InputDecoration(
+                  labelText: 'Date de disponibilité',
+                  prefixIcon: Icon(Icons.calendar_today_outlined),
+                  border: OutlineInputBorder(),
+                ),
+                validator: (v) =>
+                    v == null || v.isEmpty ? 'Choisissez une date' : null,
+              ),
+              const SizedBox(height: 16),
+              SwitchListTile(
+                title: const Text('Meublé'),
+                value: _meuble,
+                onChanged: (v) => setState(() => _meuble = v),
+              ),
             ],
           ),
         ),

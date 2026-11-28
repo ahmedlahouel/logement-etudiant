@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'data/annonces_test.dart';
-import 'widgets/annonce_card.dart';
-import 'screens/acceuil_screen.dart';
+import 'screens/accueil_screen.dart';
 void main() {
   runApp(const LogementApp());
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../data/annonces_test.dart';
+import '../models/annonce.dart';
+import '../services/annonce_service.dart';
 import '../widgets/annonce_card.dart';
 import '../widgets/search_box.dart';
 import 'favoris_screen.dart';
@@ -14,6 +15,20 @@ class AccueilScreen extends StatefulWidget {
 }
 
 class _AccueilScreenState extends State<AccueilScreen> {
+  final _service = AnnonceService();
+  late Future<List<Annonce>> _annonces;
+
+  @override
+  void initState() {
+    super.initState();
+    _annonces = _service.getAnnonces();
+  }
+
+  void _recharger() {
+    setState(() {
+      _annonces = _service.getAnnonces();
+    });
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,10 +50,36 @@ class _AccueilScreenState extends State<AccueilScreen> {
         children: [
           SearchBox(onChanged: (texte) {}),
           Expanded(
-            child: ListView(
-              children: annoncesTest
-                  .map((a) => AnnonceCard(annonce: a))
-                  .toList(),
+            child: FutureBuilder<List<Annonce>>(
+              future: _annonces,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (snapshot.hasError) {
+                  return Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.wifi_off, size: 48),
+                        const SizedBox(height: 16),
+                        const Text('Impossible de charger les annonces'),
+                        const SizedBox(height: 16),
+                        FilledButton(
+                          onPressed: _recharger,
+                          child: const Text('Réessayer'),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                final annonces = snapshot.data!;
+                return ListView(
+                  children: annonces
+                      .map((a) => AnnonceCard(annonce: a))
+                      .toList(),
+                );
+              },
             ),
           ),
         ],

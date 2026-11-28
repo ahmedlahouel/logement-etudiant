@@ -18,4 +18,17 @@ class Annonce {
     required this.contact,
     required this.meuble,
   });
+  
+  factory Annonce.fromJson(Map<String, dynamic> json) {
+    return Annonce(
+      id: json['id'].toString(),
+      titre: json['titre'],
+      prix: json['prix'],
+      type: json['type'],
+      quartier: json['quartier'],
+      dateDispo: DateTime.parse(json['dateDisponibilite']),
+      contact: json['contact'],
+      meuble: json['meuble'],
+    );
+  }
 }

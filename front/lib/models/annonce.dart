@@ -31,4 +31,16 @@ class Annonce {
       meuble: json['meuble'],
     );
   }
+  
+  Map<String, dynamic> toJson() {
+    return {
+      'titre': titre,
+      'prix': prix,
+      'type': type,
+      'quartier': quartier,
+      'dateDisponibilite': dateDispo.toIso8601String().substring(0, 10),
+      'contact': contact,
+      'meuble': meuble,
+    };
+  }
 }

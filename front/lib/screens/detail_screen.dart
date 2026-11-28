@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/annonce.dart';
+import '../widgets/info_ligne.dart';
 import 'favoris_screen.dart';
 
 class DetailScreen extends StatelessWidget {
@@ -10,6 +11,7 @@ class DetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
         title: Text(annonce.titre),
@@ -25,7 +27,58 @@ class DetailScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Center(child: Text('${annonce.prix} DT · ${annonce.quartier}')),
+            body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Titre complet et prix
+            Text(
+              annonce.titre,
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '${annonce.prix} DT / mois',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: cs.primary,
+              ),
+            ),
+            const SizedBox(height: 16),
+            const Divider(),
+
+            // Informations détaillées
+            InfoLigne(
+              icone: Icons.home_outlined,
+              libelle: 'Type',
+              valeur: annonce.type,
+            ),
+            InfoLigne(
+              icone: Icons.location_on_outlined,
+              libelle: 'Quartier',
+              valeur: annonce.quartier,
+            ),
+            InfoLigne(
+              icone: Icons.event,
+              libelle: 'Disponible à partir du',
+              valeur:
+                  '${annonce.dateDispo.day}/${annonce.dateDispo.month}/${annonce.dateDispo.year}',
+            ),
+            InfoLigne(
+              icone: annonce.meuble ? Icons.chair_outlined : Icons.block,
+              libelle: 'Ameublement',
+              valeur: annonce.meuble ? 'Meublé' : 'Non meublé',
+            ),
+            InfoLigne(
+              icone: Icons.phone_outlined,
+              libelle: 'Contact',
+              valeur: annonce.contact,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -17,6 +17,7 @@ class AccueilScreen extends StatefulWidget {
 class _AccueilScreenState extends State<AccueilScreen> {
   final _service = AnnonceService();
   late Future<List<Annonce>> _annonces;
+  String _recherche = '';
 
   @override
   void initState() {
@@ -60,7 +61,9 @@ class _AccueilScreenState extends State<AccueilScreen> {
       ),
       body: Column(
         children: [
-          SearchBox(onChanged: (texte) {}),
+          SearchBox(
+            onChanged: (texte) => setState(() => _recherche = texte),
+          ),
           Expanded(
             child: FutureBuilder<List<Annonce>>(
               future: _annonces,
@@ -85,7 +88,12 @@ class _AccueilScreenState extends State<AccueilScreen> {
                     ),
                   );
                 }
-                final annonces = snapshot.data!;
+                final texte = _recherche.trim().toLowerCase();
+                final annonces = snapshot.data!.where((a) {
+                  return a.titre.toLowerCase().contains(texte) ||
+                      a.quartier.toLowerCase().contains(texte);
+                }).toList();
+
                 return ListView(
                   children: annonces
                       .map((a) => AnnonceCard(annonce: a))

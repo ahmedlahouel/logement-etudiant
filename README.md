@@ -1,6 +1,6 @@
 ## Jalon J1 : squelette de l'application
 
-Tous les écrans sont reliés entre eux et l'annonce touchée dans la liste est passée à l'écran Détail (EF1, EF2). Les données sont fictives (`lib/data/annonces_test.dart`), l'API arrive au jalon J2.
+Tous les écrans sont reliés entre eux et l'annonce touchée dans la liste est passée à l'écran Détail (EF1, EF2). Les données sont fictives (`front/lib/data/annonces_test.dart`), l'API arrive au jalon J2.
 
 ### Captures d'écran
 
@@ -59,3 +59,10 @@ Le retour se fait avec le bouton retour (`Navigator.pop`). Le 5e écran prévu, 
 - Formulaire de publication (`screens/publier_screen.dart`)
 - Écran Accueil (`screens/accueil_screen.dart`)
 - Point d'entrée et thème Material 3 (`main.dart`)
+
+
+## Structure du dépôt
+
+- `front/` : application Flutter (`cd front` puis `flutter pub get` et `flutter run`)
+- `backend/` : API Spring Boot (`cd backend` puis `./mvnw spring-boot:run`, port 8081)
+- `docs/` : captures d'écran de la maquette

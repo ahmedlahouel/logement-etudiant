@@ -36,4 +36,13 @@ class AnnonceService {
     }
     return Annonce.fromJson(jsonDecode(utf8.decode(response.bodyBytes)));
   }
+  
+  Future<void> supprimerAnnonce(String id) async {
+    final response = await http
+        .delete(Uri.parse('$baseUrl/$id'))
+        .timeout(const Duration(seconds: 10));
+    if (response.statusCode != 200) {
+      throw Exception('Erreur serveur (${response.statusCode})');
+    }
+  }
 }

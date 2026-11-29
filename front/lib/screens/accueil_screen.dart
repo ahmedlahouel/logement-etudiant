@@ -78,16 +78,18 @@ class _AccueilScreenState extends State<AccueilScreen> {
       appBar: AppBar(
         title: const Text('Logement Étudiant'),
         actions: [
-                    IconButton(
+            IconButton(
             icon: const Icon(Icons.list_alt),
             tooltip: 'Mes annonces',
-            onPressed: () {
-              Navigator.push(
+            onPressed: () async {
+              await Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (context) => const MesAnnoncesScreen(),
                 ),
               );
+              if (!mounted) return;
+              _recharger();
             },
           ),
           IconButton(

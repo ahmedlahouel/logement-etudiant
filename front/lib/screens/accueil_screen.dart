@@ -9,6 +9,8 @@ import 'publier_screen.dart';
 import '../widgets/filtre_type.dart';
 import '../widgets/filtre_prix.dart';
 import '../widgets/filtre_quartier.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'mes_annonces_screen.dart';
 
 class AccueilScreen extends StatefulWidget {
   const AccueilScreen({super.key});
@@ -51,16 +53,20 @@ class _AccueilScreenState extends State<AccueilScreen> {
       _prixMax = null;
       _quartierChoisi = null;
       _prixCtrl.clear();
-      _rechercheCtrl.clear();;
+      _rechercheCtrl.clear();
     });
   }
     Future<void> _publier() async {
-    final resultat = await Navigator.push(
+    final resultat = await Navigator.push<Annonce>(
       context,
       MaterialPageRoute(builder: (context) => const PublierScreen()),
     );
     if (!mounted || resultat == null) return;
-
+    final prefs = await SharedPreferences.getInstance();
+    final ids = prefs.getStringList('mesAnnonces') ?? [];
+    ids.add(resultat.id);
+    await prefs.setStringList('mesAnnonces', ids);
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Annonce publiée')),
     );
@@ -72,6 +78,20 @@ class _AccueilScreenState extends State<AccueilScreen> {
       appBar: AppBar(
         title: const Text('Logement Étudiant'),
         actions: [
+            IconButton(
+            icon: const Icon(Icons.list_alt),
+            tooltip: 'Mes annonces',
+            onPressed: () async {
+              await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const MesAnnoncesScreen(),
+                ),
+              );
+              if (!mounted) return;
+              _recharger();
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.favorite_border),
             onPressed: () {

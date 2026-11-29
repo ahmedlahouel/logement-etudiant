@@ -29,6 +29,18 @@ class _AccueilScreenState extends State<AccueilScreen> {
       _annonces = _service.getAnnonces();
     });
   }
+    Future<void> _publier() async {
+    final resultat = await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const PublierScreen()),
+    );
+    if (!mounted || resultat == null) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Annonce publiée')),
+    );
+    _recharger();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -85,12 +97,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const PublierScreen()),
-          );
-        },
+        onPressed: _publier,
         child: const Icon(Icons.add),
       ),
     );

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import '../models/annonce.dart';
+import '../services/annonce_service.dart';
 
 class PublierScreen extends StatefulWidget {
   const PublierScreen({super.key});
@@ -30,6 +32,7 @@ class _PublierScreenState extends State<PublierScreen> {
   String? _quartier;
   DateTime? _date;
   bool _meuble = false;
+  bool _envoi = false;
 
   @override
   void dispose() {
@@ -89,14 +92,33 @@ class _PublierScreenState extends State<PublierScreen> {
     });
   }
 
-  void _valider() {
+    Future<void> _valider() async {
     setState(() => _mode = AutovalidateMode.onUserInteraction);
     if (!_formKey.currentState!.validate()) return;
 
-    // Provisoire : l'étape 5 renverra l'annonce avec pop
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Annonce valide : ${_titreCtrl.text.trim()}')),
+    final annonce = Annonce(
+      id: '',
+      titre: _titreCtrl.text.trim(),
+      prix: int.parse(_prixCtrl.text.trim()),
+      type: _type!,
+      quartier: _quartier!,
+      dateDispo: _date!,
+      contact: _contactCtrl.text.trim(),
+      meuble: _meuble,
     );
+    setState(() => _envoi = true);
+    try {
+      final creee = await AnnonceService().creerAnnonce(annonce);
+      if (!mounted) return;
+      Navigator.pop(context, creee);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Envoi impossible, réessayez")),
+      );
+    } finally {
+      if (mounted) setState(() => _envoi = false);
+    }
   }
 
   @override
@@ -203,11 +225,17 @@ class _PublierScreenState extends State<PublierScreen> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: FilledButton(
-            onPressed: _valider,
-            child: const Text('Publier'),
+            onPressed: _envoi ? null : _valider,
+            child: _envoi
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Text('Publier'),
+          ),
           ),
         ),
-      ),
-    );
+      );
   }
 }

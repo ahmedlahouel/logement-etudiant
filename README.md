@@ -8,11 +8,11 @@ Projet du binôme **Ahmed Lahouel** et **Bassem Ben Romdhane**, ISET Bizerte, At
 
 Captures d'écran de la version finale :
 
-- Accueil : `docs/captures/accueil.png`
-- Détail : `docs/captures/detail.png`
-- Favoris : `docs/captures/favoris.png`
-- Publier une annonce : `docs/captures/publier.png`
-- Mes annonces : `docs/captures/mes-annonces.png`
+![Accueil](docs/captures/accueil.png)
+![Détail](docs/captures/detail.png)
+![Favoris](docs/captures/favoris.png)
+![Publier une annonce](docs/captures/publier.png)
+![Mes annonces](docs/captures/mes-annonces.png)
 
 ## Fonctionnalités
 
@@ -65,7 +65,7 @@ Prérequis : JDK, Flutter, un émulateur Android ou un téléphone.
    - `flutter pub get`
    - `flutter run`
 
-L'adresse du serveur est définie dans `front/lib/services/annonce_service.dart`. Elle vaut `10.0.2.2` pour l'émulateur Android (c'est l'adresse du PC vu depuis l'émulateur). Avec un téléphone réel, il faut mettre l'adresse IP du PC (commande `ipconfig`), être sur le même Wi-Fi et autoriser le port 8081 dans le pare-feu.
+Par défaut, l'application utilise l'adresse `10.0.2.2` (le PC vu depuis l'émulateur Android). Avec un téléphone réel, lancer avec l'adresse IP du PC (commande `ipconfig`) : `flutter run --dart-define=API_HOST=<ip du PC>`. Le téléphone doit être sur le même Wi-Fi, et le port 8081 autorisé dans le pare-feu.
 
 ## Organisation du projet
 
@@ -97,4 +97,4 @@ L'application n'a pas d'authentification. Le contrôleur d'utilisateurs a été 
 
 ## Version installable
 
-L'APK est disponible dans la section Releases du dépôt (tag `v1.0.0`). Il faut que le backend soit lancé et joignable depuis le téléphone, sinon l'application affiche l'écran d'erreur.
+L'APK est disponible dans la section Releases du dépôt (tag `v1.0.0`). Il est testé sur émulateur Android. Le backend doit être lancé sur le PC (port 8081) avant d'ouvrir l'application, sinon elle affiche l'écran d'erreur.

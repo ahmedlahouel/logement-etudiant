@@ -7,7 +7,9 @@ import '../models/annonce.dart';
 class AnnonceService {
   // Émulateur Android : 10.0.2.2 = ton PC.
   // Téléphone réel : remplace par l'IP du PC (ex. 192.168.1.20).
-  static const String baseUrl = 'http://10.0.2.2:8081/api/annonces';
+  static const String _host =
+      String.fromEnvironment('API_HOST', defaultValue: '10.0.2.2');
+  static const String baseUrl = 'http://$_host:8081/api/annonces';
 
   Future<List<Annonce>> getAnnonces() async {
     final response = await http

@@ -5,6 +5,7 @@ import '../models/annonce.dart';
 import '../providers/favoris_provider.dart';
 import '../services/annonce_service.dart';
 import '../widgets/annonce_card.dart';
+import '../widgets/etat_vide.dart';
 
 class FavorisScreen extends StatefulWidget {
   const FavorisScreen({super.key});
@@ -25,7 +26,6 @@ class _FavorisScreenState extends State<FavorisScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final favoris = context.watch<FavorisProvider>();
 
     return Scaffold(
@@ -37,49 +37,30 @@ class _FavorisScreenState extends State<FavorisScreen> {
             return const Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
-            return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.wifi_off, size: 48),
-                  const SizedBox(height: 16),
-                  const Text('Impossible de charger les favoris'),
-                  const SizedBox(height: 16),
-                  FilledButton(
-                    onPressed: () {
-                      setState(() {
-                        _annonces = _service.getAnnonces();
-                      });
-                    },
-                    child: const Text('Réessayer'),
-                  ),
-                ],
-              ),
+            return EtatVide(
+              icone: Icons.wifi_off,
+              titre: 'Impossible de charger les favoris',
+              message: 'Vérifiez que le serveur est lancé.',
+              actionLabel: 'Réessayer',
+              onAction: () {
+                setState(() {
+                  _annonces = _service.getAnnonces();
+                });
+              },
             );
           }
           final liste = snapshot.data!
               .where((a) => favoris.estFavori(a.id))
               .toList();
           if (liste.isEmpty) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.favorite_border,
-                    size: 64,
-                    color: cs.onSurfaceVariant,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Aucune annonce favorite pour le moment',
-                    style: TextStyle(color: cs.onSurfaceVariant),
-                  ),
-                ],
-              ),
+            return const EtatVide(
+              icone: Icons.favorite_border,
+              titre: 'Aucun favori pour le moment',
+              message: 'Les annonces que vous aimez apparaîtront ici.',
             );
           }
           return ListView(
+            padding: const EdgeInsets.symmetric(vertical: 8),
             children: liste.map((a) => AnnonceCard(annonce: a)).toList(),
           );
         },

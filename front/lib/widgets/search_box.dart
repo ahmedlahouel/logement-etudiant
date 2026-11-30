@@ -13,15 +13,30 @@ class SearchBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-      child: TextField(
-        onChanged: onChanged,
-        controller: controller,
-        decoration: const InputDecoration(
-          labelText: 'Rechercher un logement',
-          prefixIcon: Icon(Icons.search),
-          border: OutlineInputBorder(),
-        ),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      child: ValueListenableBuilder<TextEditingValue>(
+        valueListenable: controller,
+        builder: (context, value, _) {
+          return TextField(
+            onChanged: onChanged,
+            controller: controller,
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: 'Rechercher un logement ou un quartier',
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: value.text.isEmpty
+                  ? null
+                  : IconButton(
+                      icon: const Icon(Icons.close),
+                      tooltip: 'Effacer',
+                      onPressed: () {
+                        controller.clear();
+                        onChanged('');
+                      },
+                    ),
+            ),
+          );
+        },
       ),
     );
   }

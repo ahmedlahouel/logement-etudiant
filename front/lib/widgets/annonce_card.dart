@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../models/annonce.dart';
 import '../providers/favoris_provider.dart';
 import '../screens/detail_screen.dart';
+import '../theme/app_theme.dart';
 
 class AnnonceCard extends StatelessWidget {
   final Annonce annonce;
@@ -12,10 +13,12 @@ class AnnonceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final couleur = couleurType(annonce.type);
     final favoris = context.watch<FavorisProvider>();
+    final estFavori = favoris.estFavori(annonce.id);
 
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
@@ -27,85 +30,138 @@ class AnnonceCard extends StatelessWidget {
           );
         },
         child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
+          padding: const EdgeInsets.all(14),
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Ligne 1 : titre à gauche, prix à droite
-              Row(
-                children: [
-                  Expanded(
-                    child:
-                      Text(
-                        annonce.titre,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
+              // Pastille colorée selon le type
+              Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: couleur.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Icon(iconeType(annonce.type), color: couleur, size: 28),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      annonce.titre,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        height: 1.25,
                       ),
                     ),
-                    const SizedBox(width: 8),
-                      Text(
-                        '${annonce.prix} DT',
-                        style: TextStyle(
-                          color: cs.primary,
-                          fontWeight: FontWeight.bold,
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        Icon(Icons.location_on_outlined,
+                            size: 16, color: cs.onSurfaceVariant),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Text(
+                            '${majuscule(annonce.type)} · ${annonce.quartier}',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(color: cs.onSurfaceVariant),
+                          ),
                         ),
-                      ),
-                      IconButton(
-                        icon: Icon(
-                          favoris.estFavori(annonce.id)
-                              ? Icons.favorite
-                              : Icons.favorite_border,
-                          color: cs.primary,
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        _Tag(
+                          icone: annonce.meuble
+                              ? Icons.chair_outlined
+                              : Icons.block,
+                          texte: annonce.meuble ? 'Meublé' : 'Non meublé',
                         ),
-                        tooltip: 'Favori',
-                        onPressed: () => favoris.basculer(annonce.id),
-                      ),
-                    ],
-                  ),
-              const SizedBox(height: 8),
-
-              // Ligne 2 : icône + type et quartier
-              Row(
-                children: [
-                  Icon(Icons.location_on, size: 16, color: cs.onSurfaceVariant),
-                  const SizedBox(width: 4),
-                  Text(
-                    '${annonce.type} · ${annonce.quartier}',
-                    style: TextStyle(color: cs.onSurfaceVariant),
-                  ),
-                ],
+                        _Tag(
+                          icone: Icons.event,
+                          texte: formatDate(annonce.dateDispo),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-              const SizedBox(height: 8),
-
-              // Ligne 3 : meublé et date de disponibilité
-              Row(
+              const SizedBox(width: 10),
+              // Prix
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Icon(
-                    annonce.meuble ? Icons.chair_outlined : Icons.block,
-                    size: 16,
-                    color: cs.onSurfaceVariant,
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+                    icon: Icon(
+                      estFavori ? Icons.favorite : Icons.favorite_border,
+                      color: cs.primary,
+                    ),
+                    tooltip: 'Favori',
+                    onPressed: () => favoris.basculer(annonce.id),
                   ),
-                  const SizedBox(width: 4),
                   Text(
-                    annonce.meuble ? 'Meublé' : 'Non meublé',
-                    style: TextStyle(color: cs.onSurfaceVariant),
+                    '${annonce.prix}',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                      color: cs.primary,
+                      height: 1.1,
+                    ),
                   ),
-                  const Spacer(),
-                  Icon(Icons.event, size: 16, color: cs.onSurfaceVariant),
-                  const SizedBox(width: 4),
                   Text(
-                    '${annonce.dateDispo.day}/${annonce.dateDispo.month}/${annonce.dateDispo.year}',
-                    style: TextStyle(color: cs.onSurfaceVariant),
+                    'DT / mois',
+                    style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
                   ),
                 ],
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _Tag extends StatelessWidget {
+  final IconData icone;
+  final String texte;
+
+  const _Tag({required this.icone, required this.texte});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: cs.surfaceContainerHighest.withValues(alpha: 0.7),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icone, size: 14, color: cs.onSurfaceVariant),
+          const SizedBox(width: 4),
+          Text(
+            texte,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: cs.onSurfaceVariant,
+            ),
+          ),
+        ],
       ),
     );
   }

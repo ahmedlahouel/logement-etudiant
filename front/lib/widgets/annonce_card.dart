@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../models/annonce.dart';
+import '../providers/favoris_provider.dart';
 import '../screens/detail_screen.dart';
 
 class AnnonceCard extends StatelessWidget {
@@ -10,6 +12,7 @@ class AnnonceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final favoris = context.watch<FavorisProvider>();
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -50,6 +53,16 @@ class AnnonceCard extends StatelessWidget {
                           color: cs.primary,
                           fontWeight: FontWeight.bold,
                         ),
+                      ),
+                      IconButton(
+                        icon: Icon(
+                          favoris.estFavori(annonce.id)
+                              ? Icons.favorite
+                              : Icons.favorite_border,
+                          color: cs.primary,
+                        ),
+                        tooltip: 'Favori',
+                        onPressed: () => favoris.basculer(annonce.id),
                       ),
                     ],
                   ),

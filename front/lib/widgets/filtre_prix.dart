@@ -7,7 +7,7 @@ class FiltrePrix extends StatelessWidget {
     required this.onChanged,
   });
 
-  final TextEditingController controller;  
+  final TextEditingController controller;
   final ValueChanged<int?> onChanged;
 
   @override
@@ -15,7 +15,12 @@ class FiltrePrix extends StatelessWidget {
     return TextField(
       controller: controller,
       keyboardType: TextInputType.number,
-      decoration: const InputDecoration(labelText: 'Prix maximum (DT)'),
+      decoration: const InputDecoration(
+        hintText: 'Prix max',
+        prefixIcon: Icon(Icons.payments_outlined),
+        suffixText: 'DT',
+        isDense: true,
+      ),
       onChanged: (v) => onChanged(int.tryParse(v)),
     );
   }

@@ -12,14 +12,36 @@ class FiltreQuartier extends StatelessWidget {
       'Zarzouna', 'Bizerte Centre', 'Corniche',
       'Remel', 'Menzel Abderrahmen', 'Hammam Jebli',
     ];
-    return DropdownButton<String?>(
-      isExpanded: true,
-      value: choix,
-      items: [
-        const DropdownMenuItem(value: null, child: Text('Tous les quartiers')),
-        ...quartiers.map((q) => DropdownMenuItem(value: q, child: Text(q))),
-      ],
-      onChanged: onChanged,
+    final cs = Theme.of(context).colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+        color: cs.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: cs.outlineVariant),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<String?>(
+          isExpanded: true,
+          value: choix,
+          borderRadius: BorderRadius.circular(14),
+          icon: const Icon(Icons.expand_more),
+          items: [
+            const DropdownMenuItem(
+              value: null,
+              child: Text('Tous les quartiers', overflow: TextOverflow.ellipsis),
+            ),
+            ...quartiers.map(
+              (q) => DropdownMenuItem(
+                value: q,
+                child: Text(q, overflow: TextOverflow.ellipsis),
+              ),
+            ),
+          ],
+          onChanged: onChanged,
+        ),
+      ),
     );
   }
 }

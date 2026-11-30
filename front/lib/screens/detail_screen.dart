@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../models/annonce.dart';
+import '../providers/favoris_provider.dart';
 import '../widgets/info_ligne.dart';
-import 'favoris_screen.dart';
 
 class DetailScreen extends StatelessWidget {
   final Annonce annonce;
@@ -12,18 +13,19 @@ class DetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final favoris = context.watch<FavorisProvider>();
     return Scaffold(
       appBar: AppBar(
         title: Text(annonce.titre),
         actions: [
           IconButton(
-            icon: const Icon(Icons.favorite_border),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const FavorisScreen()),
-              );
-            },
+            icon: Icon(
+              favoris.estFavori(annonce.id)
+                  ? Icons.favorite
+                  : Icons.favorite_border,
+            ),
+            tooltip: 'Favori',
+            onPressed: () => favoris.basculer(annonce.id),
           ),
         ],
       ),

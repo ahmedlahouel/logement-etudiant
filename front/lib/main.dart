@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'screens/accueil_screen.dart';
 import 'providers/favoris_provider.dart';
+import 'screens/accueil_screen.dart';
+import 'theme/app_theme.dart';
+
 void main() {
-    runApp(
+  runApp(
     ChangeNotifierProvider(
       create: (context) => FavorisProvider(),
       child: const LogementApp(),
@@ -19,12 +21,9 @@ class LogementApp extends StatelessWidget {
     return MaterialApp(
       title: 'Logement Étudiant',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1565C0), // change it to your color
-        ),
-      ),
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.system,
       home: const AccueilScreen(),
     );
   }

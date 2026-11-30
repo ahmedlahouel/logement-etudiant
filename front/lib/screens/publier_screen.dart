@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../models/annonce.dart';
 import '../services/annonce_service.dart';
+import '../theme/app_theme.dart';
 
 class PublierScreen extends StatefulWidget {
   const PublierScreen({super.key});
@@ -131,13 +132,14 @@ class _PublierScreenState extends State<PublierScreen> {
           key: _formKey,
           autovalidateMode: _mode,
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const _Section('Informations'),
               TextFormField(
                 controller: _titreCtrl,
                 decoration: const InputDecoration(
                   labelText: 'Titre',
                   prefixIcon: Icon(Icons.title),
-                  border: OutlineInputBorder(),
                 ),
                 textInputAction: TextInputAction.next,
                 validator: _validerTitre,
@@ -148,7 +150,6 @@ class _PublierScreenState extends State<PublierScreen> {
                 decoration: const InputDecoration(
                   labelText: 'Prix mensuel (DT)',
                   prefixIcon: Icon(Icons.payments_outlined),
-                  border: OutlineInputBorder(),
                 ),
                 keyboardType: TextInputType.number,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -161,7 +162,6 @@ class _PublierScreenState extends State<PublierScreen> {
                 decoration: const InputDecoration(
                   labelText: 'Contact (téléphone)',
                   prefixIcon: Icon(Icons.phone_outlined),
-                  border: OutlineInputBorder(),
                 ),
                 keyboardType: TextInputType.phone,
                 inputFormatters: [
@@ -170,16 +170,16 @@ class _PublierScreenState extends State<PublierScreen> {
                 ],
                 validator: _validerContact,
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 24),
+              const _Section('Le logement'),
               DropdownButtonFormField<String>(
                 initialValue: _type,
                 decoration: const InputDecoration(
                   labelText: 'Type',
                   prefixIcon: Icon(Icons.home_outlined),
-                  border: OutlineInputBorder(),
                 ),
                 items: _types
-                    .map((t) => DropdownMenuItem(value: t, child: Text(t)))
+                    .map((t) => DropdownMenuItem(value: t, child: Text(majuscule(t))))
                     .toList(),
                 onChanged: (v) => setState(() => _type = v),
                 validator: (v) => v == null ? 'Choisissez un type' : null,
@@ -190,7 +190,6 @@ class _PublierScreenState extends State<PublierScreen> {
                 decoration: const InputDecoration(
                   labelText: 'Quartier',
                   prefixIcon: Icon(Icons.location_on_outlined),
-                  border: OutlineInputBorder(),
                 ),
                 items: _quartiers
                     .map((q) => DropdownMenuItem(value: q, child: Text(q)))
@@ -206,16 +205,24 @@ class _PublierScreenState extends State<PublierScreen> {
                 decoration: const InputDecoration(
                   labelText: 'Date de disponibilité',
                   prefixIcon: Icon(Icons.calendar_today_outlined),
-                  border: OutlineInputBorder(),
                 ),
                 validator: (v) =>
                     v == null || v.isEmpty ? 'Choisissez une date' : null,
               ),
               const SizedBox(height: 16),
-              SwitchListTile(
-                title: const Text('Meublé'),
-                value: _meuble,
-                onChanged: (v) => setState(() => _meuble = v),
+              Card(
+                child: SwitchListTile(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  secondary: const Icon(Icons.chair_outlined),
+                  title: const Text(
+                    'Meublé',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  value: _meuble,
+                  onChanged: (v) => setState(() => _meuble = v),
+                ),
               ),
             ],
           ),
@@ -237,5 +244,26 @@ class _PublierScreenState extends State<PublierScreen> {
           ),
         ),
       );
+  }
+}
+
+class _Section extends StatelessWidget {
+  final String texte;
+  const _Section(this.texte);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Text(
+        texte,
+        style: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.5,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+      ),
+    );
   }
 }

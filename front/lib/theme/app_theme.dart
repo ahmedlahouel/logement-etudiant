@@ -30,16 +30,18 @@ class AppTheme {
         );
 
     return base.copyWith(
-      textTheme: base.textTheme.copyWith(
-        headlineSmall: const TextStyle(
+        textTheme: base.textTheme.copyWith(
+        headlineSmall: base.textTheme.headlineSmall?.copyWith(
           fontWeight: FontWeight.w800,
           letterSpacing: -0.4,
         ),
-        titleLarge: const TextStyle(
+        titleLarge: base.textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w700,
           letterSpacing: -0.2,
         ),
-        titleMedium: const TextStyle(fontWeight: FontWeight.w600),
+        titleMedium: base.textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
       ),
       appBarTheme: AppBarTheme(
         centerTitle: false,

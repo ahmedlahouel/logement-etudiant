@@ -94,9 +94,6 @@ Nous avons travaillé avec une branche Git par fonctionnalité, une Pull Request
 
 L'application n'a pas d'authentification. Le contrôleur d'utilisateurs a été retiré du backend pour ne pas stocker de mots de passe en clair.
 
-## Journal IA
-
-Le journal d'utilisation de l'IA (prompts, réponses retenues, modifications et raisons) est ici : **À COMPLÉTER : lien du journal**.
 
 ## Version installable
 

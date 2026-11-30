@@ -21,7 +21,14 @@ class _FavorisScreenState extends State<FavorisScreen> {
   @override
   void initState() {
     super.initState();
-    _annonces = _service.getAnnonces();
+    _annonces = _service.getAnnonces().then((liste) {
+      if (mounted) {
+        context
+            .read<FavorisProvider>()
+            .nettoyer(liste.map((a) => a.id).toSet());
+      }
+      return liste;
+    });
   }
 
   @override

@@ -7,7 +7,7 @@ import 'theme/app_theme.dart';
 void main() {
   runApp(
     ChangeNotifierProvider(
-      create: (context) => FavorisProvider(),
+      create: (context) => FavorisProvider()..charger(),
       child: const LogementApp(),
     ),
   );
